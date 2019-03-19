@@ -36,5 +36,5 @@ int main(int argc, char** argv)
 ```
 
 * [[struct option]]
-* [[struct parser]]
+* [[struct reader]]
 * [[Command line parsing rules]]
