@@ -1,0 +1,1 @@
+You must `#define NOMINMAX` before including `windows.h` to avoid conflicts with `std::numeric_limits::max()`. This is particularly insidious because all of the xlang library headers include `impl/base.h`, which secretly includes `windows.h`.
