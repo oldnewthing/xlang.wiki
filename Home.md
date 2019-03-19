@@ -11,3 +11,6 @@ Left for later:
 * byte_view
 * file_view
 
+Metadata file format:
+* TypedefOrRef, HasConstant, HasCustomAttribute, etc. in enum.h
+
