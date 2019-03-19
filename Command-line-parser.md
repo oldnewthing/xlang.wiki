@@ -11,6 +11,7 @@ int main(int argc, char** argv)
     {
         // name, min, max
         { "verbose", 0, 0 },
+        { "name", 1 },
         { "in", 1 },
     };
 
@@ -26,10 +27,12 @@ int main(int argc, char** argv)
     // Did the user pass -verbose?
     bool verbose = args.exist("verbose");
 
-    // Get all the "-in" options.
-    std::vector<std::string> files = args.values("in");
+    // Get all the "-name" options.
+    std::vector<std::string> names = args.values("name");
 
-    process_files(files);
+    // Get all the "-in" options. They are files.
+    // Directories will be auto-enumerated.
+    std::set<std::string> files = args.files("in");
 
     return 0;
 }
