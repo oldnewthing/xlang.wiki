@@ -13,4 +13,5 @@ Left for later:
 
 Metadata file format:
 * TypedefOrRef, HasConstant, HasCustomAttribute, etc. in enum.h
+* Attributes in field.h
 
