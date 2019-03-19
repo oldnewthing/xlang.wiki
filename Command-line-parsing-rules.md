@@ -27,7 +27,7 @@ The end result is that there are three options present:
 
 * `a` has values `1`, `2`.
 * `b` is present but has no values.
-* `c` has value `43.
+* `c` has value `3`.
 * `d` is not present.
 
 Note that there is a distinction between a command line option that was never provided at all and a command line option that was provided with no values.
