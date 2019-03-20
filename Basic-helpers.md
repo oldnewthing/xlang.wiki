@@ -33,7 +33,7 @@ The `xlang::visit_overload` template struct is a helper type for `xlang::call`. 
     template<typename V, typename... C>
     void call(V&& variant, C&&...call);
 
-The `xlang::call` function visits a variant by calling the handler that matches the type currently in the variant.
+The `xlang::call` function visits a variant by calling the handler that matches the type currently in the variant. The handlers must be movable. (Typically they are lambdas.)
 
 Example:
 
@@ -46,3 +46,6 @@ The handlers must collectively encompass all of the possible types of the varian
 
 Throws `std::bad_variant_access` if the variant is `valueless_by_exception`.
 
+Known limitations:
+
+* The callable must be class or structure type, such as a lambda or `std::function`. It cannot be a function pointer.
