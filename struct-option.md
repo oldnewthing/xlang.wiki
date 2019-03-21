@@ -15,3 +15,10 @@ To create an `option`, use aggregate initialization
 | `desc` | `std::string_view` | `""sv` | App-defined value, traditionally used to describe what the option does. |
 
 The symbolic names `option::no_min` and `option::no_max` can be used for `min` and `max`.
+
+The xlang library does not use `arg` or `desc`, but it provides a convenient place for apps to include information that they can print as part of their usage string.
+
+    for (auto const& option : options)
+    {
+        printf("-%-20s %s\n", option.arg.data(), option.desc.data());
+    }
