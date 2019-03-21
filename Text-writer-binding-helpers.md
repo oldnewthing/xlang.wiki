@@ -139,17 +139,17 @@ void write_widget(my_writer& w, const widget& widget, bool fancy);
     w.write("1%2", bind_list<write_widget>(", ", v, true));
 
     // Example 2
-    w.write("1%2", bind_list(", ", v);
+    w.write("1%2", bind_list(", ", v));
 ```
 
 In the first example, the `write` method does the following:
 
 * writes `1` to the buffer,
-* calls `write_widget(w, widget, true)` function repeatedly, once for each widget in the vector, printing a comma and space between each widget, and then
+* calls `write_widget(w, widget, true)` function repeatedly, once for each widget in the vector, printing a comma and space between each call, and then
 * writes `2` to the buffer.
 
 In the second example, the `write` method does the following:
 
 * writes `1` to the buffer,
-* calls `w.write(widget)` repeatedly, once for each widget in the vector, printing a comma and space between each widget, and then
+* calls `w.write(widget)` repeatedly, once for each widget in the vector, printing a comma and space between each call, and then
 * writes `2` to the buffer.
