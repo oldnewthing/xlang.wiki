@@ -11,7 +11,7 @@ To create an `option`, use aggregate initialization
 | `name` | `std::string_view` | Required | The name of the command line option, no leading hyphen. Command line options are case-sensitive. |
 | `min` | `uint32_t` | `no_min` = 0 | The minimum number of arguments accepted by this option. |
 | `max` | `uint32_t` | `no_max` = unlimited | The maximum number of arguments accepted by this option. |
-| `arg` | `std::string_view` | `""sv` | Not used. |
-| `desc` | `std::string_view` | `""sv` | Not used. |
+| `arg` | `std::string_view` | `""sv` | App-defined value, traditionally used to describe the supported arguments. |
+| `desc` | `std::string_view` | `""sv` | App-defined value, traditionally used to describe what the option does. |
 
 The symbolic names `option::no_min` and `option::no_max` can be used for `min` and `max`.
