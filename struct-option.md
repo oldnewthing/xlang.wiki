@@ -20,5 +20,6 @@ The xlang library does not use `arg` or `desc`, but it provides a convenient pla
 
     for (auto const& option : options)
     {
-        printf("-%-20s %s\n", option.arg.data(), option.desc.data());
+        printf("-%s %s\n", option.name.data(), option.arg.data());
+        printf("    %s\n", option.desc.data());
     }
