@@ -1,4 +1,6 @@
-The `xlang::meta::reader::cache::namespace_members` structure is defined in `meta_reader.h` (via `impl/meta_reader/cache.h`) and aggregates information about the types in a namespace. You obtain a `namespace_members` from the `cache.namespaces()` map.
+The `xlang::meta::reader::cache::namespace_members` structure is defined in `meta_reader.h` (via `impl/meta_reader/cache.h`) and aggregates information about the types in a namespace.
+
+You obtain a `namespace_members` from the `cache.namespaces()` map. (See [[cache.namespaces()|struct cache#namespaces]].)
 
 Although all of the members are non-const, they should be treated as const.
 
