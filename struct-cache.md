@@ -1,7 +1,5 @@
 The `xlang::meta::reader::cache` structure is defined in `meta_reader.h` (via `impl/meta_reader/cache.h`) and collects information from one or more metadata database files.
 
-These are still just notes.
-
 ## Construction
 
 ```C++
