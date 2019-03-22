@@ -50,7 +50,7 @@ find(std::string_view const& type_string) const; // (2)
 
 Looks up a type in the cache.
 
-The first version accepts the namespace and type name separately. The second version accepts the full type string and internally extracts the namespace and type name.
+The first version accepts the namespace and type name separately. The second version is a convenience overload which accepts the full type string and internally separates them into namespace and type name.
 
 The second version throws `std::invalid_argument` if the full type string lacks a namespace qualifier.
 
