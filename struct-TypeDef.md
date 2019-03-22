@@ -95,4 +95,4 @@ Returns `true` if this type is an enum. An enum extends the `System.Enum` type.
 xlang::meta::Reader::EnumDefinition get_enum_definition() const;
 ```
 
-Returns an `EnumDefinition` that describes the type. It is an error to call this method if `is_enum()` is `false`.
+Returns an [[EnumDefinition|struct EnumDefinition]] that describes the type. It is an error to call this method if `is_enum()` is `false`.
