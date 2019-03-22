@@ -1,4 +1,4 @@
-The `xlang::meta::reader::cache` structure is defined in `meta_reader.h` (via `impl/meta_reader/cache.h`) and collects information from one or more metadata database files.
+The `xlang::meta::reader::cache` structure is defined in `meta_reader.h` (via `impl/meta_reader/cache.h`) and accumulates information from zero or more metadata database files.
 
 ## Construction
 
@@ -8,7 +8,7 @@ cache(std::vector<std::string> const& files);
 cache(std::string const& file);
 ```
 
-Create a cache that aggregates information from the specified file or files.
+Creates a cache that aggregates information from the specified file or files.
 
 If constructed with no operands, the cache is empty. An empty cache is not particularly useful seeing as there is no way to add anything to the cache later. But maybe you can use it as a sentinel or something.
 
