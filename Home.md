@@ -6,6 +6,7 @@ xlang is a header-only library for parsing Windows Runtime metadata files.
 * [[Text writer]]
 * [[Range helpers]]
 * [[Enum helpers]]
+* [[Metadata cache]]
 * ...
 
 Left for later:
