@@ -7,7 +7,6 @@
 
 ## PR submitted
 
-
 * Formatted `write` should not read past the end of the buffer if `^` is the last character of the format string. [PR 237](https://github.com/Microsoft/xlang/pull/237)
 * Formatted `write` should treat `^x` as `x` rather than `^`. [PR 237](https://github.com/Microsoft/xlang/pull/237)
 
@@ -19,9 +18,9 @@
 
 # cache
 
-## Open
+## PR submitted
 
-* The `remove_cppwinrt_foundation_types` will create the `Windows.Foundation` and `Windows.Foundation.Numerics` namespaces even if they didn't exist prior to removal.
+* The `remove_cppwinrt_foundation_types` will create the `Windows.Foundation` and `Windows.Foundation.Numerics` namespaces even if they didn't exist prior to removal. [PR 238](https://github.com/Microsoft/xlang/pull/238)
 
 # view
 
