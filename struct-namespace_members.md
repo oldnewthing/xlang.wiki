@@ -69,3 +69,7 @@ std::vector<xlang::meta::reader::TypeDef> contracts;
 ```
 
 A vector of all the contracts defined in this namespace. A contract is defined as a `TypeDef` whose category is `struct_type` and which has a `Windows.Foundation.Metadata.ApiContractAttribute` attribute.
+
+# See also
+
+* [[struct TypeDef]]
