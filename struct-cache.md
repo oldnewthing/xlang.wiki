@@ -24,7 +24,7 @@ Returns a list of the databases that were loaded into the cache.
 
     std::map<std::string_view, namespace_members> const& namespaces() const;
 
-Returns a map keyed by namespace name, whose values are the `namespace_members` objects that describe the contents of that namespace.
+Returns a map keyed by namespace name, whose values are the [[namespace_members|struct namespace_members]] objects that describe the contents of that namespace.
 
 # find
 
