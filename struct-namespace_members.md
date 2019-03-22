@@ -1,6 +1,6 @@
 The `xlang::meta::reader::cache::namespace_members` structure is defined in `meta_reader.h` (via `impl/meta_reader/cache.h`) and aggregates information about the types in a namespace.
 
-You obtain a `namespace_members` from the `cache.namespaces()` map. (See [[cache.namespaces()|struct cache#namespaces]].)
+You obtain a `namespace_members` from the map returned by [[cache.namespaces()|struct cache#namespaces]].
 
 Although all of the members are non-const, they should be treated as const.
 
@@ -20,7 +20,7 @@ A map keyed by type name of all the types defined in this namespace. It is the u
 std::vector<xlang::meta::reader::TypeDef> interfaces;
 ```
 
-A vector of all the interfaces defined in this namespace. An interface is defined as a `TypeDef` whose category is `interface_type`.
+A vector of all the interfaces defined in this namespace. An interface is a `TypeDef` whose category is `interface_type`.
 
 ## classes
 
@@ -28,7 +28,7 @@ A vector of all the interfaces defined in this namespace. An interface is define
 std::vector<xlang::meta::reader::TypeDef> classes;
 ```
 
-A vector of all the runtime classes defined in this namespace. A runtime class is defined as a `TypeDef` whose category is `class_type` and which does not derive from `System.Attribute`.
+A vector of all the runtime classes defined in this namespace. A runtime class is a `TypeDef` whose category is `class_type` and which does not derive from `System.Attribute`.
 
 ## enums
 
@@ -36,7 +36,7 @@ A vector of all the runtime classes defined in this namespace. A runtime class i
 std::vector<xlang::meta::reader::TypeDef> enums;
 ```
 
-A vector of all the enums defined in this namespace. An enum is defined as a `TypeDef` whose category is `enum_type`.
+A vector of all the enums defined in this namespace. An enum is a `TypeDef` whose category is `enum_type`.
 
 ## structs
 
@@ -44,7 +44,7 @@ A vector of all the enums defined in this namespace. An enum is defined as a `Ty
 std::vector<xlang::meta::reader::TypeDef> structs;
 ```
 
-A vector of all the structs defined in this namespace. A struct is defined as a `TypeDef` whose category is `struct_type` and which does not have a `Windows.Foundation.Metadata.ApiContractAttribute` attribute.
+A vector of all the structs defined in this namespace. A struct is a `TypeDef` whose category is `struct_type` and which does not have a `Windows.Foundation.Metadata.ApiContractAttribute` attribute.
 
 ## delegates
 
@@ -52,7 +52,7 @@ A vector of all the structs defined in this namespace. A struct is defined as a 
 std::vector<xlang::meta::reader::TypeDef> delegates;
 ```
 
-A vector of all the delegates defined in this namespace. An enum is defined as a `TypeDef` whose category is `delegate_type`.
+A vector of all the delegates defined in this namespace. An enum is a `TypeDef` whose category is `delegate_type`.
 
 ## attributes
 
@@ -60,7 +60,7 @@ A vector of all the delegates defined in this namespace. An enum is defined as a
 std::vector<xlang::meta::reader::TypeDef> attributes;
 ```
 
-A vector of all the attributes defined in this namespace. An attribute is defined as a `TypeDef` whose category is `class_type` and which derives from `System.Attribute`.
+A vector of all the attributes defined in this namespace. An attribute is a `TypeDef` whose category is `class_type` and which derives from `System.Attribute`.
 
 ## contracts
 
@@ -68,7 +68,7 @@ A vector of all the attributes defined in this namespace. An attribute is define
 std::vector<xlang::meta::reader::TypeDef> contracts;
 ```
 
-A vector of all the contracts defined in this namespace. A contract is defined as a `TypeDef` whose category is `struct_type` and which has a `Windows.Foundation.Metadata.ApiContractAttribute` attribute.
+A vector of all the contracts defined in this namespace. A contract is a `TypeDef` whose category is `struct_type` and which has a `Windows.Foundation.Metadata.ApiContractAttribute` attribute.
 
 # See also
 
