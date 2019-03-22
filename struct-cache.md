@@ -91,7 +91,3 @@ Removes the following types from the cache:
 * `Windows.Foundation.Numerics.Vector2`
 * `Windows.Foundation.Numerics.Vector3`
 * `Windows.Foundation.Numerics.Vector4`
-
-# Issues
-
-* The `remove_cppwinrt_foundation_types` will create the `Windows.Foundation` and `Windows.Foundation.Numerics` namespaces even if they didn't exist prior to removal.
