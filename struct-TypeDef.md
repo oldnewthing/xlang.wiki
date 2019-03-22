@@ -1,8 +1,17 @@
 A `xlang::meta::reader::TypeDef` structure represents a type.
 
-**incomplete notes**
+Since it is a row in a database table, `TypeDef` derives from `xlang::meta::reader::row_base<TypeDef>`, and all row operations are available, although in practice you won't use them directly, preferring to use the accessors defined here.
+
+Some methods return a `TypeDef` that may be empty, as reported by `operator bool()`. All method calls are invalid on an empty `TypeDef`. (Except for `operator bool()`, of course.)
 
 # Methods
+
+## Flags
+
+```C++
+xlang::meta::reader::TypeAttributes Flags() const;
+```
+Returns the type's attribute flags. This is column 0 in the database schema.
 
 ## TypeName
 
@@ -10,7 +19,7 @@ A `xlang::meta::reader::TypeDef` structure represents a type.
 std::string_view TypeName() const;
 ```
 
-Returns the name of the type relative to its namespace.
+Returns the name of the type relative to its namespace. This is column 1 in the database schema.
 
 ## TypeNamespace
 
@@ -18,7 +27,31 @@ Returns the name of the type relative to its namespace.
 std::string_view TypeNamespace() const;
 ```
 
-Returns the name of the namespace in which the type resides.
+Returns the name of the namespace in which the type resides. This is column 2 in the database schema.
+
+## Extends
+
+```C++
+xlang::meta::reader::coded_index<TypeDefOrRef> Extends() const;
+```
+
+Returns the base class of the type, if any. This is column 3 in the database schema.
+
+## FieldList
+
+```C++
+std::pair<xlang::meta::reader::Field, xlang::meta::reader::Field> FieldList() const;
+```
+
+Returns a range (pair of iterators) that represents the fields of this type. If this range is empty, then the type has no fields. This is column 4 in the database schema.
+
+## MethodList
+
+```C++
+std::pair<xlang::meta::reader::MethodDef, xlang::meta::reader::MethodDef> MethodList() const;
+```
+
+Returns a range (pair of iterators) that represents the methods of this type. If this range is empty, then the type has no methods. This is column 5 in the database schema.
 
 ## CustomAttribute
 
@@ -27,6 +60,30 @@ std::pair<xlang::meta::reader::CustomAttribute, xlang::meta::reader::CustomAttri
 CustomAttribute() const;
 ```
 
-Returns a range (pair of iterators) that represents the custom attributes associated with this `TypeDef`. If this range is empty, then the `TypeDef` has no attributes.
+Returns a range (pair of iterators) that represents the custom attributes associated with this type. If this range is empty, then the type has no custom attributes.
 
 See also the `get_attribute()` helper function.
+
+## InterfaceImpl
+
+```C++
+std::pair<xlang::meta::reader::InterfaceImpl, xlang::meta::reader::InterfaceImpl>
+InterfaceImpl() const;
+```
+
+Returns a range (pair of iterators) that represents the interfaces implemented by this type. If this range is empty, then the type implements no interfaces. (Is that even legal?)
+
+## PropertyList
+
+## EventList
+
+## MethodImplList
+
+## is_enum
+
+```C++
+bool is_enum() const;
+```
+
+Returns `true` if this type is an enum. An enum extends the `System.Enum` type.
+
