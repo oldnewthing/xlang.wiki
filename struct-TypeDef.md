@@ -40,7 +40,8 @@ Returns the base class of the type, if any. This is column 3 in the database sch
 ## FieldList
 
 ```C++
-std::pair<xlang::meta::reader::Field, xlang::meta::reader::Field> FieldList() const;
+std::pair<xlang::meta::reader::Field, xlang::meta::reader::Field>
+FieldList() const;
 ```
 
 Returns a range (pair of iterators) that represents the fields of this type. If this range is empty, then the type has no fields. This is column 4 in the database schema.
@@ -48,7 +49,8 @@ Returns a range (pair of iterators) that represents the fields of this type. If 
 ## MethodList
 
 ```C++
-std::pair<xlang::meta::reader::MethodDef, xlang::meta::reader::MethodDef> MethodList() const;
+std::pair<xlang::meta::reader::MethodDef, xlang::meta::reader::MethodDef>
+MethodList() const;
 ```
 
 Returns a range (pair of iterators) that represents the methods of this type. If this range is empty, then the type has no methods. This is column 5 in the database schema.
