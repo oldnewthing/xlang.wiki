@@ -22,3 +22,9 @@
 ## Open
 
 * The `remove_cppwinrt_foundation_types` will create the `Windows.Foundation` and `Windows.Foundation.Numerics` namespaces even if they didn't exist prior to removal.
+
+# view
+
+## Open
+
+* `as` does not validate alignment, can result in bus errors on alignment-sensitive systems.
