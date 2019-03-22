@@ -16,18 +16,6 @@ operator bool() const noexcept;
 
 Returns `true` if the `row_base<Row>` is valid, or `false` if it is empty. If the `row_base<Row>` is empty, then no other methods may be called.
 
-## get_value
-
-```C++
-template<typename T> T get_value(uint32_t column) const;
-```
-
-Returns the value in the specified column of the row.
-
-* get_list
-* get_target_row
-* get_parent_row
-
 ## get_database
 
 ```C++
@@ -66,6 +54,30 @@ The `row_base<Row>` defines operations and namespace types as required for it to
 * `row[n]` accesses the object `n` steps ahead of (or behind, if negative) the current iterator.
 * All relational operators are supported in the natural way.
 
+# Row access members
+
+You will typically not call these members directly, but will instead use wrapper functions provided by derived types.
+
+## get_value
+
+```C++
+template<typename T> T get_value(uint32_t column) const;
+```
+
+Returns the value in the specified column of the row.
+
+`T` must be large enough to represent the value of the column.  Otherwise, the behavior is undefined.
+
+## get_list
+```C++
+template<typename T> std::pair<T, T> get_list(uint32_t column) const;
+```
+
+Returns a range of `T` objects (in the form of a pair of iterators) referenced by the specified column of the row.
+
+* get_target_row
+* get_parent_row
+
 # Helper members
 
 These members are primarily for internal use by the database management code.
@@ -84,3 +96,7 @@ template<typename T> xlang::meta::reader::coded_index<T> coded_index() const noe
 ```
 
 Returns a `coded_index` that captures information on how to locate this row.
+
+# Issues
+
+* `get_list` does not validate that the start and end indice are in range. (Corrupted database.)
