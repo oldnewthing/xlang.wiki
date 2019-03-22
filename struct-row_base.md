@@ -96,7 +96,3 @@ template<typename T> xlang::meta::reader::coded_index<T> coded_index() const noe
 ```
 
 Returns a `coded_index` that captures information on how to locate this row.
-
-# Issues
-
-* `get_list` does not validate that the start and end indice are in range. (Corrupted database.)
