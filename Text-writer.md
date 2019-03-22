@@ -25,4 +25,4 @@ int main(int argc, char** argv)
 
 * [[struct writer_base]]
 * [[Text writer binding helpers]]
-
+* [[How to make something writable]]
