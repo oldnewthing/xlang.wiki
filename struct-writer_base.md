@@ -211,11 +211,3 @@ Returns the last character in the first buffer, or `'\0'` if the first buffer is
     bool file_equal(std::string const& filename);
 
 Returns `true` if the specified file exists and its contents are identical to the contents of the buffers.
-
-# Issues
-
-* `write_printf` should not crash if the result of the `sprintf` exceeds 128 characters.
-* Formatted `write` should not read past the end of the buffer if `^` is the last character of the format string.
-* Formatted `write` should treat `^x` as `x` rather than `^`.
-* `flush_to_file` should clear the buffers even if the existing file matches the buffers.
-* `flush_to_file` writes the file in binary format, which does not match the behavior of `flush_to_console`, which is text format.
