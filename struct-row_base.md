@@ -34,7 +34,7 @@ Returns a reference to the cache that contains this row's database.
 
 # Iterator members
 
-The `row_base<Row>` defines operations and namespace types as required for it to be considered a random-access iterator by standard algorithms.
+The `row_base<Row>` defines the operations and namespace types as required for it to be considered a [random-access iterator](https://en.cppreference.com/w/cpp/named_req/RandomAccessIterator) by standard algorithms.
 
 ## Namespace types
 
@@ -52,6 +52,7 @@ The `row_base<Row>` defines operations and namespace types as required for it to
 * `row +=n` and `row -= n` move the iterator forward or backward by multiple steps.
 * `*row` accesses the object pointed to by the iterator.
 * `row[n]` accesses the object `n` steps ahead of (or behind, if negative) the current iterator.
+* `row1 - row2` returns the signed distance between the two rows.
 * All relational operators are supported in the natural way.
 
 # Row access members
