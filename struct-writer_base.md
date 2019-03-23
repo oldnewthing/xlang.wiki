@@ -75,17 +75,13 @@ It can throw due to low memory.
     template<typename... Args>
     write(std::string_view const& format_string, Args const&... args);
 
-Produces plain output. The following special character sequences are recognized in the `format_string`:
+Produces plain output. The following special characters are recognized in the `format_string`:
 
 | Character | Meaning |
 |-|-|
 | `%` | Take the next variadic argument and `write` it. |
 | `@` | Take the next variadic argument (which must be convertible to `std::string_view`) and `write_code` it. |
-| `^%` | `write` a literal percent sign. |
-| `^@` | `write` a literal at-sign. |
-| `^^` | `write` a literal hat. |
-
-Any other use of `^` is undefined. (Cannot be last character in the format string, must be followed by `%`, `@`, or `^`.)
+| `^` | Take the next character and print it literally (escape). May not be the last character of the format string. |
 
 Behavior is undefined if the number of insertions does not equal the number of extra arguments.
 
@@ -113,7 +109,7 @@ w.write("a%b%c%d", 1, [](my_writer& w) { w.flush_to_console(); }, 2);
 
 The above example writes `a1b` to the writer's buffer, and then flushes the writer's buffers to the console, and then writes `c2d` to the writer's buffer.
 
-The functor typically writes a complex data structure to the buffer.
+The functor typically writes a complex data structure to the buffer. A class can implement `operator()(writer&)` to make itself self-printing. See [[How to make something writable]] for more details.
 
 ## write_printf
 
@@ -190,7 +186,7 @@ Write the contents of the buffers to stdout, and then clear the buffers. Since s
     void flush_to_file(std::string const& filename);
     void flush_to_file(std::experimental::filesystem::path const& filename);
 
-Writes the contents of the buffers to the specified file, and then clear the buffers. If the file already exists and the contents of the buffers are identical to the current file contents, then the file is left unmodified (and the buffers are *not* cleared). This avoids altering last-modified timestamps and triggering false rebuilds.
+Writes the contents of the buffers to the specified file, and then clear the buffers. If the file already exists and the contents of the buffers are identical to the current file contents, then the file is left unmodified. This avoids altering last-modified timestamps and triggering false rebuilds.
 
 # Other methods
 
