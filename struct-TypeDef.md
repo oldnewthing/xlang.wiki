@@ -37,6 +37,8 @@ xlang::meta::reader::coded_index<TypeDefOrRef> Extends() const;
 
 Returns the base class of the type, if any. This is column 3 in the database schema.
 
+See [[enum TypeDefOrRef]] for further details.
+
 ## FieldList
 
 ```C++
