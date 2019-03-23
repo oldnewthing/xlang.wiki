@@ -86,3 +86,4 @@ void write_as_something(other_writer& w, location const& l)
 
 The custom `operator()(my_writer&)` technique has the advantage of keeping the formatting with the object. It also permits the formatting to use private methods, and it lets you write a fallback writer that applies to all `writer_base` objects.
 
+In the case of a conflict between `writer::write(object const&)` and `object::operator()(writer&)`, the explicit `write` method will be used.
