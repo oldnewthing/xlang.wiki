@@ -21,3 +21,10 @@
 ## Open
 
 * `Params()` method returns a const vector instead of a pair of iterators like everybody else.
+
+# TypeSig, PropertySig
+
+## Open
+
+* Contains a `m_cmod` which is never used. Are we missing a `CustomMod()` member function?
+* PropertSig also has `m_param_count` and `m_params` that are never used.
