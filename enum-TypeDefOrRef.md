@@ -26,7 +26,7 @@ xlang::meta::reader TypeDef TypeRef() const;
 xlang::meta::reader TypeDef TypeSpec() const;
 ```
 
-The `TypeDef()` method returns the `TypeDef` that the `coded_index` refers to. It is illegal to call this method if the `type()` of the `coded_index` is not `TypeDef`.
+The `TypeDef()` method returns the `TypeDef` that the `typed_index` refers to. It is illegal to call this method if the `type()` of the `typed_index` is not `TypeDef`.
 
 The `TypeRef()` and `TypeSpec()` methods behave analogously.
 
