@@ -15,3 +15,9 @@
 ## Open
 
 * `as` does not validate alignment, can result in bus errors on alignment-sensitive systems.
+
+# MethodDefSig
+
+## Open
+
+* `Params()` method returns a const vector instead of a pair of iterators like everybody else.
