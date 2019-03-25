@@ -26,9 +26,23 @@ Returns `true` if the named option (no leading hyphen) was present on the comman
 
 ## values
 
-    const std::vector<std::string>& values(std::string_view const& name) const noexcept
+```C++
+const std::vector<std::string>& values(std::string_view const& name) const noexcept;
+```
 
 Returns a vector of strings representing the values associated with the named option (no leading hyphen). If the option was not present on the command line at all, an empty vector is returned.
+
+## value
+
+```C++
+std::string value(std::string_view const& name, std::string_view const& default_value = {}) const;
+```
+
+Returns the first value given to the named option (no leading hyphen). If the option has more than one value, only the first is returned. If the option has no values, or if it doesn't exist, then the `default_value` is returned as a `std::string`.
+
+Complexity: O(n) where n is the number of options.
+
+Exceptions: Throws `std::bad_alloc` if out of memory.
 
 ## files
 
