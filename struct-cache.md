@@ -91,3 +91,5 @@ Removes the following types from the cache:
 * `Windows.Foundation.Numerics.Vector2`
 * `Windows.Foundation.Numerics.Vector3`
 * `Windows.Foundation.Numerics.Vector4`
+
+Note that they are not removed from the `namespace_members.types` map, in order not to invalidate references to the removed types.
