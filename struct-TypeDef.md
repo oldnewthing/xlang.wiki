@@ -15,6 +15,8 @@ Returns the type's attribute flags. This is column 0 in the database schema.
 
 Complexity: O(1)
 
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
+
 ## TypeName
 
 ```C++
@@ -25,6 +27,8 @@ Returns the name of the type relative to its namespace. This is column 1 in the 
 
 Complexity: O(1)
 
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
+
 ## TypeNamespace
 
 ```C++
@@ -34,6 +38,8 @@ std::string_view TypeNamespace() const;
 Returns the name of the namespace in which the type resides. This is column 2 in the database schema.
 
 Complexity: O(1)
+
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
 
 ## Extends
 
@@ -49,6 +55,8 @@ See [[enum TypeDefOrRef]] for further details.
 
 Complexity: O(1)
 
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
+
 ## FieldList
 
 ```C++
@@ -60,6 +68,8 @@ Returns a range (pair of iterators) that represents the fields of this type. If 
 
 Complexity: O(1)
 
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
+
 ## MethodList
 
 ```C++
@@ -70,6 +80,8 @@ MethodList() const;
 Returns a range (pair of iterators) that represents the methods of this type. If this range is empty, then the type has no methods. This is column 5 in the database schema.
 
 Complexity: O(1)
+
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
 
 ## CustomAttribute
 
@@ -84,6 +96,8 @@ See also the `get_attribute()` helper function.
 
 Complexity: O(log n), where n is the size of the `CustomAttributes` table.
 
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
+
 ## InterfaceImpl
 
 ```C++
@@ -94,6 +108,8 @@ InterfaceImpl() const;
 Returns a range (pair of iterators) that represents the interfaces implemented by this type. If this range is empty, then the type implements no interfaces. (Is that even legal?)
 
 Complexity: O(log n), where n is the size of the `InterfaceImpl` table.
+
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
 
 ## PropertyList
 
@@ -108,7 +124,7 @@ Properties appear both in the `PropertyList` and in the `MethodList`.
 
 Complexity: O(log n), where n is the size of the `PropertyMap` table.
 
-The `std::invalid_argument` exception is thrown if the database is corrupted.
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
 
 ## EventList
 
@@ -123,7 +139,7 @@ Events appear both in the `EventList` and in the `MethodList`.
 
 Complexity: O(log n), where n is the size of the `EventMap` table.
 
-The `std::invalid_argument` exception is thrown if the database is corrupted.
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
 
 ## MethodImplList
 
@@ -137,6 +153,8 @@ Returns `true` if this type is an enum. An enum extends the `System.Enum` type.
 
 Complexity: O(1)
 
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
+
 ## get\_enum\_definition
 
 ```C++
@@ -146,3 +164,5 @@ xlang::meta::Reader::EnumDefinition get_enum_definition() const;
 Returns an [[EnumDefinition|struct EnumDefinition]] that describes the type. It is an error to call this method if `is_enum()` is `false`.
 
 Complexity: O(1)
+
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
