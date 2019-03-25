@@ -49,7 +49,10 @@ xlang::meta::reader::coded_index<TypeDefOrRef> Extends() const;
 
 Returns the base class of the type, if any. This is column 3 in the database schema.
 
-In practice, this is never empty, because only `System.Object` has no base class.
+In practice, this is always a `TypeRef` because
+
+* Only `System.Object` has no base class.
+* The base class is expressed as a `TypeRef` even if defined in the same assembly (and therefore would be eligible to be expressed as a `TypeDef`).
 
 See [[enum TypeDefOrRef]] for further details.
 
