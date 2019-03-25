@@ -13,6 +13,8 @@ xlang::meta::reader::TypeAttributes Flags() const;
 ```
 Returns the type's attribute flags. This is column 0 in the database schema.
 
+Complexity: O(1)
+
 ## TypeName
 
 ```C++
@@ -21,6 +23,8 @@ std::string_view TypeName() const;
 
 Returns the name of the type relative to its namespace. This is column 1 in the database schema.
 
+Complexity: O(1)
+
 ## TypeNamespace
 
 ```C++
@@ -28,6 +32,8 @@ std::string_view TypeNamespace() const;
 ```
 
 Returns the name of the namespace in which the type resides. This is column 2 in the database schema.
+
+Complexity: O(1)
 
 ## Extends
 
@@ -41,6 +47,8 @@ In practice, this is never empty, because only `System.Object` has no base class
 
 See [[enum TypeDefOrRef]] for further details.
 
+Complexity: O(1)
+
 ## FieldList
 
 ```C++
@@ -50,6 +58,8 @@ FieldList() const;
 
 Returns a range (pair of iterators) that represents the fields of this type. If this range is empty, then the type has no fields. This is column 4 in the database schema.
 
+Complexity: O(1)
+
 ## MethodList
 
 ```C++
@@ -58,6 +68,8 @@ MethodList() const;
 ```
 
 Returns a range (pair of iterators) that represents the methods of this type. If this range is empty, then the type has no methods. This is column 5 in the database schema.
+
+Complexity: O(1)
 
 ## CustomAttribute
 
@@ -70,6 +82,8 @@ Returns a range (pair of iterators) that represents the custom attributes associ
 
 See also the `get_attribute()` helper function.
 
+Complexity: O(log n), where n is the size of the `CustomAttributes` table.
+
 ## InterfaceImpl
 
 ```C++
@@ -78,6 +92,8 @@ InterfaceImpl() const;
 ```
 
 Returns a range (pair of iterators) that represents the interfaces implemented by this type. If this range is empty, then the type implements no interfaces. (Is that even legal?)
+
+Complexity: O(log n), where n is the size of the `InterfaceImpl` table.
 
 ## PropertyList
 
@@ -90,7 +106,7 @@ Returns a range (pair of iterators) that represents the properties implemented b
 
 Properties appear both in the `PropertyList` and in the `MethodList`.
 
-Finding the property list requires a linear search through the `PropertyMap` table. It is not an O(1) operation.
+Complexity: O(log n), where n is the size of the `PropertyMap` table.
 
 The `std::invalid_argument` exception is thrown if the database is corrupted.
 
@@ -105,7 +121,7 @@ Returns a range (pair of iterators) that represents the events implemented by th
 
 Events appear both in the `EventList` and in the `MethodList`.
 
-Finding the event list requires a linear search through the `EventMap` table. It is not an O(1) operation.
+Complexity: O(log n), where n is the size of the `EventMap` table.
 
 The `std::invalid_argument` exception is thrown if the database is corrupted.
 
@@ -119,6 +135,8 @@ bool is_enum() const;
 
 Returns `true` if this type is an enum. An enum extends the `System.Enum` type.
 
+Complexity: O(1)
+
 ## get\_enum\_definition
 
 ```C++
@@ -126,3 +144,5 @@ xlang::meta::Reader::EnumDefinition get_enum_definition() const;
 ```
 
 Returns an [[EnumDefinition|struct EnumDefinition]] that describes the type. It is an error to call this method if `is_enum()` is `false`.
+
+Complexity: O(1)
