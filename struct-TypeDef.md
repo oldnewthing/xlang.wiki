@@ -81,7 +81,33 @@ Returns a range (pair of iterators) that represents the interfaces implemented b
 
 ## PropertyList
 
+```C++
+std::pair<xlang::meta::reader::Property, xlang::meta::reader::Property>
+PropertyList() const;
+```
+
+Returns a range (pair of iterators) that represents the properties implemented by this type. If this range is empty, then the type implements no properties.
+
+Properties appear both in the `PropertyList` and in the `MethodList`.
+
+Finding the property list requires a linear search through the `PropertyMap` table. It is not an O(1) operation.
+
+The `std::invalid_argument` exception is thrown if the database is corrupted.
+
 ## EventList
+
+```C++
+std::pair<xlang::meta::reader::Event, xlang::meta::reader::Event>
+EventList() const;
+```
+
+Returns a range (pair of iterators) that represents the events implemented by this type. If this range is empty, then the type implements no events.
+
+Events appear both in the `EventList` and in the `MethodList`.
+
+Finding the event list requires a linear search through the `EventMap` table. It is not an O(1) operation.
+
+The `std::invalid_argument` exception is thrown if the database is corrupted.
 
 ## MethodImplList
 
