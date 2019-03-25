@@ -1,4 +1,4 @@
-The `xlang::meta::reader::TypeDefOrRef` enum is defined in `meta_reader.h` (via `impl/enum.h`). It describes an entity which could be a `TypeDef`, `TypeRef`, or `TypeSpec`. (Yes, `TypeSpec` is not mentioned in the name of the enum.)
+The `xlang::meta::reader::TypeDefOrRef` enum is defined in `meta_reader.h` (via `impl/enum.h`). It describes an entity which could be a `TypeDef`, `TypeRef`, or `TypeSpec`. (Yes, `TypeSpec` is not mentioned in the name of the enum. That's because `TypeSpec` is not used in xlang databases, I don't think.)
 
 The `TypeDefOrRef` is often a template parameter to other types.
 
@@ -38,3 +38,7 @@ CustomAttribute() const;
 ```
 
 Returns a range (pair of iterators) that represents the custom attributes associated with the `TypeDef`, `TypeRef` or `TypeSpec`.
+
+Complexity: O(log n), where n is the size of the `CustomAttributes` table.
+
+Exceptions: Throws `std::invalid_argument` if the database is corrupted.
