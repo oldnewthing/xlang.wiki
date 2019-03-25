@@ -49,10 +49,11 @@ xlang::meta::reader::coded_index<TypeDefOrRef> Extends() const;
 
 Returns the base class of the type, if any. This is column 3 in the database schema.
 
-In practice, this is always a `TypeRef` because
+In practice, this is almost always a `TypeRef` because
 
-* Only `System.Object` has no base class.
-* The base class is expressed as a `TypeRef` even if defined in the same assembly (and therefore would be eligible to be expressed as a `TypeDef`).
+* Xlang types always have a base class. (Only `System.Object` has no base class.) This rules out "nothing".
+* The base class cannot be a parameterized delegate. This rules out `TypeSpec`.
+* [For system metadata files](https://github.com/Microsoft/xlang/blob/master/docs/XSPEC02%20-%20Metadata%20Representation.md#typedef-redirection), the base class is expressed as a `TypeRef` even if defined in the same assembly. However, third-party metadata files are permitted to use `TypeDef`.
 
 See [[enum TypeDefOrRef]] for further details.
 
