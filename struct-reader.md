@@ -35,7 +35,8 @@ Returns a vector of strings representing the values associated with the named op
 ## value
 
 ```C++
-std::string value(std::string_view const& name, std::string_view const& default_value = {}) const;
+std::string
+value(std::string_view const& name, std::string_view const& default_value = {}) const;
 ```
 
 Returns the first value given to the named option (no leading hyphen). If the option has more than one value, only the first is returned. If the option has no values, or if it doesn't exist, then the `default_value` is returned as a `std::string`.
