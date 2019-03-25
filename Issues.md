@@ -8,7 +8,7 @@
 
 ## Open
 
-* `get_list` does not validate that the start and end indice are in range. (Corrupted database.)
+* `get_list` does not validate that `first` is before `last`. (Corrupted database.)
 
 # view
 
