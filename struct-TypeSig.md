@@ -1,17 +1,30 @@
 A `xlang::meta::reader::TypeSig` structure represents a type.
 
-# Methods
+# Types
+
+## value\_type
+
+```C++
+using value_type =
+    std::variant<xlang::meta::reader::ElementType, // index 0
+                 xlang::meta::reader::coded_index<xlang::meta::reader::TypeDefOrRef>,  // index 1
+                 xlang::meta::reader::GenericTypeIndex, // index 2
+                 xlang::meta::reader::GenericTypeInstSig>; // index 3
+```
+
+The `TypeSig::value_type` represents the possible values of the `Type()`.
+
+* `ElementType` is used if the type is a predefined type like `System.Int32` or `System.String`.
+* `coded_index<TypeDefOrRef>` is used if the type is a user-defined type.
+* `GenericTypeIndex` is used if the type is a generic parameter of another type. For example, for `Dictionary<string, MyClass>`, the `TypeSig` for the embedded `MyClass` would be `GenericTypeIndex`(1).
+* `GenericTypeInstSig` is used if the type is an instantiation of a generic type.
 
 ## Type()
 
 ```C++
-std::variant<xlang::meta::reader::ElementType, // index 0
-             xlang::meta::reader::coded_index<xlang::meta::reader::TypeDefOrRef>,  // index 1
-             xlang::meta::reader::GenericTypeIndex, // index 2
-             xlang::meta::reader::GenericTypeInstSig> const& // index 3
-xlang::meta::reader::ElementType ClassOrValueType() const noexcept;
+TypeSig::value_type const& Type() const noexcept;
 ```
-Returns information that identifies the type.
+Returns information that identifies the type. See `value_type` above for details.
 
 Complexity: O(1)
 
