@@ -1,6 +1,6 @@
 A `xlang::meta::reader::TypeDef` structure represents a type.
 
-Since it is [[a row in a database table|struct row_base]], all all row operations are available, although in practice you won't use them directly, preferring to use the accessors defined here.
+Since it is [[a row in a database table|struct row_base]], all row operations are available, although in practice you won't use them directly, preferring to use the accessors defined here.
 
 Some methods return a `TypeDef` that may be empty, as reported by `operator bool()`. All method calls are invalid on an empty `TypeDef`. (Except for `operator bool()`, of course.)
 
