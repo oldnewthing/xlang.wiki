@@ -16,7 +16,7 @@ The `TypeSig::value_type` represents the possible values of the `Type()`.
 
 * `ElementType` is used if the type is a predefined type like `System.Int32` or `System.String`.
 * `coded_index<TypeDefOrRef>` is used if the type is a user-defined type.
-* `GenericTypeIndex` is used to refer to a generic type parameter of the enclosing type. It is not used in metadata. (It would be used in the implementation of a generic method. For example, the `Dictionary<K, V>.Add` method would use `GenericTypeIndex(0)` to refer to `K` and `GenericTypeIndex(1)` to refer to `V`.)
+* `GenericTypeIndex` is used to refer to a generic type parameter of the enclosing type. For example, the `IMap<K, V>.Insert` method would use `GenericTypeIndex(0)` to refer to `K` and `GenericTypeIndex(1)` to refer to `V`.
 * `GenericTypeInstSig` is used if the type is an instantiation of a generic type.
 
 ## Type()
