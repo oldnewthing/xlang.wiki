@@ -25,7 +25,7 @@ std::string_view TypeName() const;
 
 Returns the name of the type relative to its namespace. This is column 1 in the database schema.
 
-Complexity: O(1)
+Complexity: O(n) in the size of the returned string view.
 
 Exceptions: Throws `std::invalid_argument` if the database is corrupted.
 
@@ -37,7 +37,7 @@ std::string_view TypeNamespace() const;
 
 Returns the name of the namespace in which the type resides. This is column 2 in the database schema.
 
-Complexity: O(1)
+Complexity: O(n) in the size of the returned string view.
 
 Exceptions: Throws `std::invalid_argument` if the database is corrupted.
 
