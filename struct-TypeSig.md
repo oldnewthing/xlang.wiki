@@ -28,16 +28,6 @@ Returns information that identifies the type. See `value_type` above for details
 
 Complexity: O(1)
 
-## Type
-
-```C++
-xlang::meta::reader::coded_index<TypeDefOrRef> GenericType() const noexcept;
-```
-
-Returns a `coded_index<TypeDefOrRef>` that identifies the parameterized type. For example, this could be ``Windows.Foundation.Collections.IVector`1``. Note that the type name is followed by a backtick and the number of generic arguments (see `GenericArgCount()` below).
-
-Complexity: O(1)
-
 ## element_type
 
 ```C++
