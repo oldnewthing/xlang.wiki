@@ -77,6 +77,8 @@ Returns a range (pair of iterators) that represents the custom attributes associ
 
 See also the `get_attribute()` helper function.
 
+Although `TypeRef`s can in theory possess attributes, in practice they do not. The attributes reside on the corresponding `TypeDef`.
+
 Complexity: O(log n), where n is the size of the `CustomAttributes` table.
 
 Exceptions: Throws `std::invalid_argument` if the database is corrupted.
