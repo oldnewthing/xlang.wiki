@@ -1,8 +1,18 @@
-A `xlang::meta::reader::GenericTypeInstSig` structure represents a specialized generic type.
+A `xlang::meta::reader::GenericTypeInstSig` structure represents an instantiation of a generic type.
+
+Example:
+
+`Windows.Foundation.Collections.IVector<Windows.System.User>` is represented as follows:
+
+* `ClassOrValueType()` is `ElementType::Class`
+* `GenericType()` is `TypeRef`(``Windows.Foundation.Collections.IVector`2``). Note that the type name is followed by a backtick and the number of generic arguments.
+* `GenericArgCount()` is 1.
+* `GenericArgs()` has only one element: `TypeSig`(`Windows.System.User`).
+
 
 # Methods
 
-## Parent
+## ClassOrValueType()
 
 ```C++
 xlang::meta::reader::ElementType ClassOrValueType() const noexcept;
@@ -11,17 +21,17 @@ Returns an `ElementType` that identifies whether the generic type is of class or
 
 Complexity: O(1)
 
-## Type
+## GenericType
 
 ```C++
 xlang::meta::reader::coded_index<TypeDefOrRef> GenericType() const noexcept;
 ```
 
-Returns a `coded_index<TypeDefOrRef>` that identifies the parameterized type. For example, this could be ``Windows.Foundation.Collections.IVector`1``. Note that the type name is followed by a backtick and the number of generic arguments (see `GenericArgCount()` below).
+Returns a `coded_index<TypeDefOrRef>` that identifies the generic type itself.
 
 Complexity: O(1)
 
-## Value
+## GenericArgCount
 
 ```C++
 uint32_t GenericArgCount() const noexcept;
