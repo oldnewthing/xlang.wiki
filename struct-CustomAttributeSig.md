@@ -9,6 +9,8 @@ Example:
     * Value is an `ElemSig` of type `uint32_t` whose value is 0x00050000. (Major version in high 16 bits, minor version in low 16 bits.)
 * `NamedArgs()` is empty.
 
+The `std::string_view` case tends to be used for interfaces associated with a runtimeclass.
+
 # Methods
 
 ## FixedArgs()
