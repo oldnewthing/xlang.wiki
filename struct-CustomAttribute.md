@@ -37,7 +37,7 @@ xlang::meta::reader::CustomAttributeSig Value() const;
 
 Returns the value of the custom attribute.
 
-Complexity: O(n) where n is the "size" of the attribute's value. This is the number of parameters, plus the size of those parameters.
+Complexity: O(n) where n is the "size" of the attribute's value. This is the information required to represent the attribute, including the name of the attribute and its parameters.
 
 Exceptions: Throws `std::invalid_argument` if the database is corrupted. Throws `std::bad_alloc` if out of memory.
 
