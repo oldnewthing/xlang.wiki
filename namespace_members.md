@@ -1,6 +1,6 @@
 The `xlang::meta::reader::cache::namespace_members` structure is defined in `meta_reader.h` (via `impl/meta_reader/cache.h`) and aggregates information about the types in a namespace.
 
-You obtain a `namespace_members` from the map returned by [[cache.namespaces()|struct cache#namespaces]].
+You obtain a `namespace_members` from the map returned by [[cache.namespaces()|cache#namespaces]].
 
 Although all of the members are non-const, they should be treated as const.
 
@@ -72,4 +72,4 @@ A vector of all the contracts defined in this namespace. A contract is a `TypeDe
 
 # See also
 
-* [[struct TypeDef]]
+* [[TypeDef]]

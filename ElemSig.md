@@ -1,4 +1,4 @@
-A `xlang::meta::reader::ElemSig` structure represents a single fixed argument in a custom attribute. See [[struct CustomAttributeSig]] for an example.
+A `xlang::meta::reader::ElemSig` structure represents a single fixed argument in a custom attribute. See [[CustomAttributeSig]] for an example.
 
 # Nested types
 

@@ -8,7 +8,7 @@ The `xlang::cmd::reader` structure is defined in `cmd_reader.h` and parses a com
 
     reader(int argc, char** argv, const option options[]) noexcept(false)
 
-Parses the command line according to the specified options. The `options` must be a classic C array. (See [[Command line parser|example]].)
+Parses the command line according to the specified options. The `options` must be a classic C array. (See [[example|Command line parser]].)
 
 If the command line parameters are not valid according to the options, a `std::invalid_argument` exception is thrown. The `message` is suitable for display to the user.
 

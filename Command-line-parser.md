@@ -38,6 +38,6 @@ int main(int argc, char** argv)
 }
 ```
 
-* [[struct option]]
-* [[struct reader]]
+* [[option]]
+* [[reader]]
 * [[Command line parsing rules]]

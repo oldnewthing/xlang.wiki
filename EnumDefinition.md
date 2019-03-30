@@ -1,6 +1,6 @@
 A `xlang::meta::reader::EnumDefinition` structure provides assistance in accessing fields of an enumeration.
 
-Call the [[TypeDef::get\_enum\_definition|struct TypeDef#get_enum_definition]] method to obtain an `EnumDefinition`.
+Call the [[TypeDef::get\_enum\_definition|TypeDef#get_enum_definition]] method to obtain an `EnumDefinition`.
 
 # Methods
 

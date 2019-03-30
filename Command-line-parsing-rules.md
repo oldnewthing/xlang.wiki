@@ -1,4 +1,4 @@
-These are the command line parsing rules used by [[xlang::cmd::parser|struct parser]]:
+These are the command line parsing rules used by [[parser]]:
 
 A command line parameter that begins with a hyphen (U+002D) selects an option as "current". Command line options are case-sensitive.
 

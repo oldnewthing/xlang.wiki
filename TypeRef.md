@@ -1,6 +1,6 @@
 A `xlang::meta::reader::TypeRef` structure introduces a level of indirection to a `TypeDef`.
 
-Since it is [[a row in a database table|struct row_base]], `TypeRef` derives from `xlang::meta::reader::row_base<TypeRef>`, and all row operations are available, although in practice you won't use them directly, preferring to use the accessors defined here.
+Since it is [[a row in a database table|row_base]], `TypeRef` derives from `xlang::meta::reader::row_base<TypeRef>`, and all row operations are available, although in practice you won't use them directly, preferring to use the accessors defined here.
 
 Some methods return a `TypeRef` that may be empty, as reported by `operator bool()`. All method calls are invalid on an empty `TypeRef`. (Except for `operator bool()`, of course.)
 
