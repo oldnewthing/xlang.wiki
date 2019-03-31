@@ -1,6 +1,6 @@
 xlang is a header-only library for parsing Windows Runtime metadata files.
 
-Throughout, we write `xmr` as a shortname for `xlang::meta::reader`.
+Throughout, we write `xmr` as a shorthand for `xlang::meta::reader`.
 
 * [[General usage notes]]
 * [[Basic helpers]]
