@@ -4,7 +4,7 @@ The underlying type for `ElementType` is `uint8_t`.
 
 # Fields
 
-Although many values are defined by ECMA-335, most of them are not legal in metadata files. If the "Xlang type" column is blank, then this value will not be reported by the metadata parser for valid metadata files, although those marked "Used internally" are physically present in the metadata file but are transformed by the parser into something else, as noted.
+Although many values are defined by ECMA-335, most of them are not legal in metadata files. If the "Xlang type" column is blank, then this value will not be reported by the metadata parser for valid metadata files, although those marked "Used internally" or "Transformed" are physically present in the metadata file but are transformed by the parser into something else, as noted.
 
 | Name | Value | Xlang type | Notes |
 |-|-|-|-|
@@ -41,7 +41,7 @@ Although many values are defined by ECMA-335, most of them are not legal in meta
 | CModOpt | 0x20 | CModOpt | Returned only by `CustomModSig::CustomMod()` |
 | Internal | 0x21 | | |
 | Modifier | 0x40 | | |
-| Sentinel | 0x41 | | Varargs are not allowed |
+| Sentinel (Varargs) | 0x41 | | |
 | Pinned | 0x45 | | |
 | Type | 0x50 | | Transformed by `FixedArgSig` into `ElemSig::SystemType` |
 | TaggedObject | 0x51 | | |
