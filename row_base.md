@@ -16,6 +16,8 @@ operator bool() const noexcept;
 
 Returns `true` if the `row_base<Row>` is valid, or `false` if it is empty. If the `row_base<Row>` is empty, then no other methods may be called.
 
+Performance: O(1). Very fast.
+
 ## get_database
 
 ```C++
@@ -24,6 +26,8 @@ xlang::meta::reader::database const& get_database() const noexcept;
 
 Returns a reference to the database that contains this row.
 
+Performance: O(1). Very fast.
+
 ## get_cache
 
 ```C++
@@ -31,6 +35,8 @@ xlang::meta::reader::cache const& get_cache() const noexcept;
 ```
 
 Returns a reference to the cache that contains this row's database.
+
+Performance: O(1). Very fast.
 
 # Iterator members
 
@@ -62,22 +68,59 @@ You will typically not call these members directly, but will instead use wrapper
 ## get_value
 
 ```C++
-template<typename T> T get_value(uint32_t column) const;
+template<typename T> T
+get_value(uint32_t column) const;
 ```
 
 Returns the value in the specified column of the row.
 
-`T` must be large enough to represent the value of the column.  Otherwise, the behavior is undefined.
+`T` must be an enumeration or an unsigned integer type.
+
+If `T` is not large enough to represent the value of the column, the value is truncated.
+
+Performance: O(1). This looks up data in the table and parses it.
+
+Exceptions: Throws `std::invalid_argument` if the row is not valid. This typically is the result of a corrupted database.
 
 ## get_list
 ```C++
-template<typename T> std::pair<T, T> get_list(uint32_t column) const;
+template<typename T> std::pair<T, T>
+get_list(uint32_t column) const;
 ```
 
 Returns a range of `T` objects (in the form of a pair of iterators) referenced by the specified column of the row.
 
+Performance: O(1). This looks up multiple pieces of data in the table.
+
+Exceptions: Throws `std::invalid_argument` if the row is not valid. This typically is the result of a corrupted database.
+
 * get_target_row
+
+```C++
+template<typename T> xmr::row_base<T>
+get_target_row(uint32_t column) const;
+```
+
+Returns a row from the `T` table as indexed by the value in the indicated column. The returned row is not validated.
+
+Performance: O(1). This looks up data in the table and parses it.
+
+Exceptions: Throws `std::invalid_argument` if the row is not valid. This typically is the result of a corrupted database.
+
 * get_parent_row
+
+```C++
+template<typename T, uint32_t ParentColumn>
+xmr::row_base<T> get_parent_row() const;
+```
+
+Returns a row from the `T` table as indexed by the value in the indicated column of the `T` table. The returned row is not validated.
+
+This is the inverse of `get_target_row`. The `T` table must be sorted on the `ParentColumn`, and the `ParentColumn` must contain the index of a row in the current table.
+
+Performance: O(log n) where n is the size of the `T` table.
+
+Exceptions: Throws `std::invalid_argument` if the row is not valid. This typically is the result of a corrupted database.
 
 # Helper members
 
@@ -90,10 +133,14 @@ uint32_t index() const noexcept;
 ```
 Returns the row number of the row within its table.
 
+Performance: O(1). Very fast.
+
 ## coded_index\<T\>
 
 ```C++
-template<typename T> xlang::meta::reader::coded_index<T> coded_index() const noexcept;
+template<typename T> xmr::coded_index<T> coded_index() const noexcept;
 ```
 
 Returns a `coded_index` that captures information on how to locate this row.
+
+Performance: O(1). Very fast.
