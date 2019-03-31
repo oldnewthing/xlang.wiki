@@ -12,5 +12,5 @@ xlang::meta::reader::Field get_enumerator(std::string_view const& name) const;
 
 Find a field in the enumeration with the specified name. The search is case-sensitive.
 
-It is an error to call this method with a name that is not a valid field. (But how do you know?)
+It is an error to call this method with a name that is not a valid field.
 
