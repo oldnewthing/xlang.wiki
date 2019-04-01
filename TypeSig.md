@@ -1,4 +1,4 @@
-A `xlang::meta::reader::TypeSig` structure represents a type.
+A `xmr::TypeSig` structure represents a type.
 
 # Types
 
@@ -6,10 +6,10 @@ A `xlang::meta::reader::TypeSig` structure represents a type.
 
 ```C++
 using value_type =
-    std::variant<xlang::meta::reader::ElementType, // index 0
-                 xlang::meta::reader::coded_index<xlang::meta::reader::TypeDefOrRef>,  // index 1
-                 xlang::meta::reader::GenericTypeIndex, // index 2
-                 xlang::meta::reader::GenericTypeInstSig>; // index 3
+    std::variant<xmr::ElementType,                     // index 0
+                 xmr::coded_index<xmr::TypeDefOrRef>,  // index 1
+                 xmr::GenericTypeIndex,                // index 2
+                 xmr::GenericTypeInstSig>;             // index 3
 ```
 
 The `TypeSig::value_type` represents the possible values of the `Type()`.
@@ -31,7 +31,7 @@ Complexity: O(1)
 ## element_type
 
 ```C++
-xlang::meta::reader::ElementType element_type() const noexcept;
+xmr::ElementType element_type() const noexcept;
 ```
 
 Returns the type category of the type.
