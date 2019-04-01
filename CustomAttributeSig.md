@@ -21,7 +21,7 @@ std::vector<xlang::meta::reader::FixedArgSig> const& FixedArgs() const noexcept;
 
 Returns a vector of `FixedArgSig` objects which represent the fixed arguments to the attribute.
 
-The lifetime of this vector is tied to the lifetime of the enclosing `CustomAttributeSig.
+The lifetime of this vector is tied to the lifetime of the enclosing `CustomAttributeSig`.
 
 Complexity: O(1)
 
@@ -33,7 +33,7 @@ std::vector<xlang::meta::reader::NamedArgSig> const& NamedArgs() const noexcept;
 
 Returns a vector of `NamedArgSig` objects which represent the named arguments to the attribute.
 
-The lifetime of this vector is tied to the lifetime of the enclosing `CustomAttributeSig.
+The lifetime of this vector is tied to the lifetime of the enclosing `CustomAttributeSig`.
 
 Complexity: O(1)
 
