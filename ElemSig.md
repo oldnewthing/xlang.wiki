@@ -57,19 +57,19 @@ The `type` represents the enumeration type that provides the value for this para
 
 ```C++
 using value_type = std::variant<
-    bool,      // index 0
-    char16_t,  // index 1
-    uint8_t,   // index 2
-    int8_t,    // index 3
-    uint16_t,  // index 4
-    int16_t,   // index 5
+    bool,      // index 0 (disallowed in metadata files)
+    char16_t,  // index 1 (disallowed in metadata files)
+    uint8_t,   // index 2 (disallowed in metadata files)
+    int8_t,    // index 3 (disallowed in metadata files)
+    uint16_t,  // index 4 (disallowed in metadata files)
+    int16_t,   // index 5 (disallowed in metadata files)
     uint32_t,  // index 6
     int32_t,   // index 7
-    uint64_t,  // index 8
-    int64_t>;  // index 9
+    uint64_t,  // index 8 (disallowed in metadata files)
+    int64_t>;  // index 9 (disallowed in metadata files)
 ```
 
-The `value_type` is a variant of the various underlying types of enumerations.
+The `value_type` is a variant of the various underlying types of enumerations. Although ECMA-335 permits a wide variety of underlying types, the Xlang type system [requires enumerations to have an underlying type of either `int32_t` or `uint32_t`](https://github.com/Microsoft/xlang/blob/master/docs/XSPEC01%20-%20Type%20System%20Specification.md#Enums)
 
 ### equals\_enumerator
 
