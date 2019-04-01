@@ -26,3 +26,4 @@ int main(int argc, char** argv)
 * [[writer_base]]
 * [[Text writer binding helpers]]
 * [[How to make something writable]]
+* [[How to use mixins with text writers]]
