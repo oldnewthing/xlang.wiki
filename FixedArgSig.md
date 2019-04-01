@@ -1,4 +1,4 @@
-A `xlang::meta::reader::FixedArgSig` structure represents a fixed argument in a custom attribute. See [[CustomAttributeSig]] for an example.
+A `xlang::meta::reader::FixedArgSig` structure represents a single fixed argument in a custom attribute. See [[CustomAttributeSig]] for an example.
 
 # Namespace types
 
@@ -8,7 +8,7 @@ using value_type = std::variant<
     std::vector<ElemSig>>; // index 1
 ```
 
-The value of the `FixedArgSig` can be an `ElemSig` object or a vector or `ElemSig` objects.
+The value of the `FixedArgSig` can be an `ElemSig` object (if the argument is a single value), or a vector or `ElemSig` objects (if the argument is an array).
 
 # Fields
 
