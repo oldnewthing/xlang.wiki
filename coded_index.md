@@ -107,7 +107,7 @@ to follow the coded index into the appropriate table.
 The helper method has the same name as the table.
 For example, for the `TypeDefOrRef` enumeration:
 
-| Value | Method | Returns |
+| If `type()` is... | Then call the method... | ... which returns a... |
 |-|-|-|
 | `TypeDefOrRef::TypeDef` | `coded_index<TypeDefOrRef>::TypeDef()` | `TypeDef` |
 | `TypeDefOrRef::TypeRef` | `coded_index<TypeDefOrRef>::TypeRef()` | `TypeRef` |
