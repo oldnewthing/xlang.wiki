@@ -143,4 +143,8 @@ template<typename T> xmr::coded_index<T> coded_index() const noexcept;
 
 Returns a `coded_index` that captures information on how to locate this row.
 
+This method is useful if you have a row, and you need to produce a particular kind of `coded_index` that refers to it. For example, you have a `TypeDef` object, but you need to pass it to a function that expects a `coded_index<TypeDefOrRef>`. Call `coded_index<TypeDefOrRef>()` to produce the value that resolves back to the original `TypeDef` object.
+
+Arguably, since this is a conversion, it should be named `as_coded_index`.
+
 Performance: O(1). Very fast.
