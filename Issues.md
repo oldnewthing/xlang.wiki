@@ -32,3 +32,5 @@
 # coded_index
 
 * It seems that the row is biased by 1 so that `operator bool()` can test the raw index against zero to determine whether the `coded_index` is empty. But why do it this way, instead of letting `m_table == nullptr` be the representation of an empty coded index, the same way that `row_base` represents empty rows? Is this a leftover from a previous version of `coded_index` that did not keep a pointer to the table?
+
+* Why isn't `get_row` marked `noexcept`? It seems that all the functions it calls are noexcept, so `get_row` should also be noexcept.
