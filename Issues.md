@@ -28,3 +28,7 @@
 
 * Contains a `m_cmod` which is never used. Are we missing a `CustomMod()` member function?
 * PropertSig also has `m_param_count` and `m_params` that are never used.
+
+# coded_index
+
+* It seems that the row is biased by 1 so that `operator bool()` can test the raw index against zero to determine whether the `coded_index` is empty. But why do it this way, instead of letting `m_table == nullptr` be the representation of an empty coded index, the same way that `row_base` represents empty rows? Is this a leftover from a previous version of `coded_index` that did not keep a pointer to the table?
