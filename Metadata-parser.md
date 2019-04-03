@@ -6,6 +6,8 @@ Although metadata files follow the format defined in ECMA-335, they are limited 
 
 A metadata file consists of a large number of _tables_, each of which consists of a number of _rows_ and _columns_. The number and meanings of the columns are established by the _schema_, whereas the number of rows is dependent upon the contents of the metadata file.
 
+## Types
+
 The main table in the metadata file is the `TypeDef` table, which lists all the types defined by the file. Each type's definition may require information from the `TypeDef` or other tables, and it is by following links to this additional information that code can understand the contents of a type.
 
 Closely related to the `TypeDef` is the `TypeRef`, which is a reference to a type. A `TypeRef` must be used to reference a type in another metadata file, but it is permissible (and indeed common) to use a `TypeRef` to reference a type defined within the same metadata file.
@@ -19,4 +21,10 @@ Also closely related to the `TypeDef` is the `TypeSpec`, which describes a type 
 * An array, such as `Windows.UI.Color[]`.
 * An instantiation of a parameterized type, such as `Windows.Foundation.Collections.IMap<String, Int32>`.
 
-(More to come)
+## Attributes
+
+Attributes are used to express information not represented in the core ECMA-335 specification. For example,
+
+* Versioning information is recorded in a `VersionAttribute` or `ContractVersionAttribute`.
+* The static methods of a runtime class are recorded in `StaticAttribute`s.
+* The constructors of a runtime class are recorded in `ActivatableAttribute`s.
