@@ -117,6 +117,24 @@ For example, for the `TypeDefOrRef` enumeration:
 | `TypeDefOrRef::TypeDef` | `coded_index<TypeDefOrRef>::TypeDef()` | `TypeDef` |
 | `TypeDefOrRef::TypeRef` | `coded_index<TypeDefOrRef>::TypeRef()` | `TypeRef` |
 | `TypeDefOrRef::TypeSpec` | `coded_index<TypeDefOrRef>::TypeSpec()` | `TypeSpec` |
+| `HasConstant::Field` | `coded_index<HasConstant>::Field()` | `Field` |
+| `HasConstant::Param` | `coded_index<HasConstant>::Param()` | `Param` |
+| `HasConstant::Property` | `coded_index<HasConstant>::Property()` | `Property` |
+| `CustomAttributeType::MethodDef` | `coded_index<CustomAttributeType>::MethodDef()` | `MethodDef` |
+| `CustomAttributeType::MethodRef` | `coded_index<CustomAttributeType>::MethodRef()` | `MethodRef` |
+| `HasSemantics::Event` | `coded_index<HasSemantics>::Event()` | `Event` |
+| `HasSemantics::Property` | `coded_index<HasSemantics>::Property()` | `Property` |
+| `MethodDefOrRef::MethodDef` | `coded_index<MethodDefOrRef>::MethodDef()` | `MethodDef` |
+| `MethodDefOrRef::MethodRef` | `coded_index<MethodDefOrRef>::MethodRef()` | `MethodRef` |
+| `ResolutionScope::Module` | `coded_index<ResolutionScope>::Module()` | `Module` |
+| `ResolutionScope::ModuleRef` | `coded_index<ResolutionScope>::ModuleRef()` | `ModuleRef` |
+| `ResolutionScope::AssemblyRef` | `coded_index<ResolutionScope>::AssemblyRef()` | `AssemblyRef` |
+| `ResolutionScope::TypeRef` | `coded_index<ResolutionScope>::TypeRef()` | `TypeRef` |
+| `MemberRefParent::TypeDef` | `coded_index<MemberRefParent>::TypeDef()` | `TypeDef` |
+| `MemberRefParent::TypeRef` | `coded_index<MemberRefParent>::TypeRef()` | `TypeRef` |
+| `MemberRefParent::ModuleRef` | `coded_index<MemberRefParent>::ModuleRef()` | `ModuleRef` |
+| `MemberRefParent::MethodDef` | `coded_index<MemberRefParent>::MethodDef()` | `MethodDef` |
+| `MemberRefParent::TypeSpec` | `coded_index<MemberRefParent>::TypeSpec()` | `TypeSpec` |
 
 # Non-member operators
 
