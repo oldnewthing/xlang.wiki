@@ -123,7 +123,10 @@ For example, for the `TypeDefOrRef` enumeration:
 There are a number of overloads for the `<` operator to facilitate
 searching through sorted tables.
 They are not intended for general use.
-$
-## `CustomAttribute` and `coded_index<HasCustomAttribute>`
 
-The `CustomAttribute` table is sorted by `Parent`.
+| Comparing... | With... | Result |
+|-|-|-|
+| `coded_index<HasCustomAttribute>` | `CustomAttribute` | Compares with `CustomAttribute::Parent` |
+| `coded_index<TypeOrMethodDef>` | `GenericParam` | Compares with `GenericParam::Owner` |
+| `coded_index<HasConstant>` | `Constant` | Compares with `Constant::Parent` |
+| `coded_index<HasSemantics>` | `MethodSemantics` | Compares with `MethodSemantics::Association` |
