@@ -109,32 +109,35 @@ data structure that requires a total order.
 
 Specializations of `coded_index<T>` typically provide helper methods
 to follow the coded index into the appropriate table.
-The helper method has the same name as the table.
-For example, for the `TypeDefOrRef` enumeration:
+The helper method has the same name as the table,
+and it returns a row from that table.
 
-| If `type()` is... | Then call the method... | ... which returns a... |
-|-|-|-|
-| `TypeDefOrRef::TypeDef` | `coded_index<TypeDefOrRef>::TypeDef()` | `TypeDef` |
-| `TypeDefOrRef::TypeRef` | `coded_index<TypeDefOrRef>::TypeRef()` | `TypeRef` |
-| `TypeDefOrRef::TypeSpec` | `coded_index<TypeDefOrRef>::TypeSpec()` | `TypeSpec` |
-| `HasConstant::Field` | `coded_index<HasConstant>::Field()` | `Field` |
-| `HasConstant::Param` | `coded_index<HasConstant>::Param()` | `Param` |
-| `HasConstant::Property` | `coded_index<HasConstant>::Property()` | `Property` |
-| `CustomAttributeType::MethodDef` | `coded_index<CustomAttributeType>::MethodDef()` | `MethodDef` |
-| `CustomAttributeType::MethodRef` | `coded_index<CustomAttributeType>::MethodRef()` | `MethodRef` |
-| `HasSemantics::Event` | `coded_index<HasSemantics>::Event()` | `Event` |
-| `HasSemantics::Property` | `coded_index<HasSemantics>::Property()` | `Property` |
-| `MethodDefOrRef::MethodDef` | `coded_index<MethodDefOrRef>::MethodDef()` | `MethodDef` |
-| `MethodDefOrRef::MethodRef` | `coded_index<MethodDefOrRef>::MethodRef()` | `MethodRef` |
-| `ResolutionScope::Module` | `coded_index<ResolutionScope>::Module()` | `Module` |
-| `ResolutionScope::ModuleRef` | `coded_index<ResolutionScope>::ModuleRef()` | `ModuleRef` |
-| `ResolutionScope::AssemblyRef` | `coded_index<ResolutionScope>::AssemblyRef()` | `AssemblyRef` |
-| `ResolutionScope::TypeRef` | `coded_index<ResolutionScope>::TypeRef()` | `TypeRef` |
-| `MemberRefParent::TypeDef` | `coded_index<MemberRefParent>::TypeDef()` | `TypeDef` |
-| `MemberRefParent::TypeRef` | `coded_index<MemberRefParent>::TypeRef()` | `TypeRef` |
-| `MemberRefParent::ModuleRef` | `coded_index<MemberRefParent>::ModuleRef()` | `ModuleRef` |
-| `MemberRefParent::MethodDef` | `coded_index<MemberRefParent>::MethodDef()` | `MethodDef` |
-| `MemberRefParent::TypeSpec` | `coded_index<MemberRefParent>::TypeSpec()` | `TypeSpec` |
+For example, if `coded_index<TypeDefOrRef>.type()` returns `TypeDefOrRef::TypeDef`, then you can call the `coded_index<TypeDefOrRef>.TypeDef()` method, and it produces the `TypeDef` row that the coded index represents.
+
+| T | If `type()` is... | Then call `coded_index<T>` method... | ... returns a... |
+|-|-|-|-|
+| `TypeDefOrRef` | `TypeDef` | `TypeDef()` | `TypeDef` |
+| `TypeDefOrRef` | `TypeRef` | `TypeRef()` | `TypeRef` |
+| `TypeDefOrRef` | `TypeSpec` | `TypeSpec()` | `TypeSpec` |
+| `HasConstant` | `Field` | `Field()` | `Field` |
+| `HasConstant` | `Param` | `Param()` | `Param` |
+| `HasConstant` | `Property` | `Property()` | `Property` |
+| `CustomAttributeType` | `MethodDef` | `MethodDef()` | `MethodDef` |
+| `CustomAttributeType` | `MethodRef` | `MethodRef()` | `MethodRef` |
+| `HasSemantics` | `Event` | `Event()` | `Event` |
+| `HasSemantics` | `Property` | `Property()` | `Property` |
+| `MethodDefOrRef` | `MethodDef` | `MethodDef()` | `MethodDef` |
+| `MethodDefOrRef` | `MethodRef` | `MethodRef()` | `MethodRef` |
+| `ResolutionScope` | `Module` | `Module()` | `Module` |
+| `ResolutionScope` | `ModuleRef` | `ModuleRef()` | `ModuleRef` |
+| `ResolutionScope` | `AssemblyRef` | `AssemblyRef()` | `AssemblyRef` |
+| `ResolutionScope` | `TypeRef` | `TypeRef()` | `TypeRef` |
+| `MemberRefParent` | `TypeDef` | `TypeDef()` | `TypeDef` |
+| `MemberRefParent` | `TypeRef` | `TypeRef()` | `TypeRef` |
+| `MemberRefParent` | `ModuleRef` | `ModuleRef()` | `ModuleRef` |
+| `MemberRefParent` | `MethodDef` | `MethodDef()` | `MethodDef` |
+| `MemberRefParent` | `TypeSpec` | `TypeSpec()` | `TypeSpec` |
+
 
 # Non-member operators
 
