@@ -1,4 +1,4 @@
-The `xlang::meta::reader::TypeDefOrRef` enum is defined in `meta_reader.h` (via `impl/enum.h`). It describes an entity which could be a `TypeDef`, `TypeRef`, or `TypeSpec`. (Yes, `TypeSpec` is not mentioned in the name of the enum. That's because `TypeSpec` is not used in xlang databases, I don't think.)
+The `xmr::TypeDefOrRef` enum is defined in `meta_reader.h` (via `impl/enum.h`). It describes an entity which could be a `TypeDef`, `TypeRef`, or `TypeSpec`. (Yes, `TypeSpec` is not mentioned in the name of the enum. That's because `TypeSpec` is not used in xlang databases, I don't think.)
 
 The `TypeDefOrRef` is often a template parameter to other types.
 
@@ -13,7 +13,7 @@ The Boolean conversion operator returns `true` if the `typed_index` contains any
 ## type method
 
 ```C++
-xlang::meta::reader TypeDefOrRef type() const;
+xmr TypeDefOrRef type() const;
 ```
 
 The `type` method tells you what is inside the `coded_index`.
@@ -21,9 +21,9 @@ The `type` method tells you what is inside the `coded_index`.
 ## TypeDef, TypeRef, and TypeSpec methods
 
 ```C++
-xlang::meta::reader TypeDef TypeDef() const;
-xlang::meta::reader TypeDef TypeRef() const;
-xlang::meta::reader TypeDef TypeSpec() const;
+xmr::TypeDef TypeDef() const;
+xmr::TypeDef TypeRef() const;
+xmr::TypeDef TypeSpec() const;
 ```
 
 The `TypeDef()` method returns the `TypeDef` that the `typed_index` refers to. It is illegal to call this method if the `type()` of the `typed_index` is not `TypeDef`.
@@ -33,7 +33,7 @@ The `TypeRef()` and `TypeSpec()` methods behave analogously.
 ## CustomAttribute method
 
 ```C++
-std::pair<xlang::meta::reader::CustomAttribute, xlang::meta::reader::CustomAttribute>
+std::pair<xmr::CustomAttribute, xmr::CustomAttribute>
 CustomAttribute() const;
 ```
 

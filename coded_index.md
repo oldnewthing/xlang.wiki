@@ -95,10 +95,15 @@ bool operator<(index_base<T> const& other) const noexcept;
 ```
 
 Imposes a total order on the `index_base<T>` objects.
-The order is not meaningful, but the total order permits the `index_base`
-to be used as a key in a `std::map`, `std::set`, or other
-data structure that requires a total order.
 
+The order is numeric by the encoded values,
+because that matches the sort order used by various tables.
+This is generally not something you need to worry about.
+
+The presence of an `<` operator has the pleasant side effect
+of allowing the `index_base` to be used
+as a key in a `std::map`, `std::set`, or other
+data structure that requires a total order.
 
 # Specializations
 
@@ -112,3 +117,13 @@ For example, for the `TypeDefOrRef` enumeration:
 | `TypeDefOrRef::TypeDef` | `coded_index<TypeDefOrRef>::TypeDef()` | `TypeDef` |
 | `TypeDefOrRef::TypeRef` | `coded_index<TypeDefOrRef>::TypeRef()` | `TypeRef` |
 | `TypeDefOrRef::TypeSpec` | `coded_index<TypeDefOrRef>::TypeSpec()` | `TypeSpec` |
+
+# Non-member operators
+
+There are a number of overloads for the `<` operator to facilitate
+searching through sorted tables.
+They are not intended for general use.
+$
+## `CustomAttribute` and `coded_index<HasCustomAttribute>`
+
+The `CustomAttribute` table is sorted by `Parent`.
