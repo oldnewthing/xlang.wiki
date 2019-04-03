@@ -124,9 +124,9 @@ There are a number of overloads for the `<` operator to facilitate
 searching through sorted tables.
 They are not intended for general use.
 
-| Comparing... | With... | Result |
+| Comparing... | With... | Compares the... |
 |-|-|-|
-| `coded_index<HasCustomAttribute>` | `CustomAttribute` | Compares with `CustomAttribute::Parent` |
-| `coded_index<TypeOrMethodDef>` | `GenericParam` | Compares with `GenericParam::Owner` |
-| `coded_index<HasConstant>` | `Constant` | Compares with `Constant::Parent` |
-| `coded_index<HasSemantics>` | `MethodSemantics` | Compares with `MethodSemantics::Association` |
+| `coded_index<HasCustomAttribute>` | `CustomAttribute` | `CustomAttribute::Parent()` |
+| `coded_index<TypeOrMethodDef>` | `GenericParam` | `GenericParam::Owner()` |
+| `coded_index<HasConstant>` | `Constant` | `Constant::Parent()` |
+| `coded_index<HasSemantics>` | `MethodSemantics` | `MethodSemantics::Association()` |
