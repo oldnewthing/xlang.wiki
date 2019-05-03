@@ -69,27 +69,12 @@ find_required(std::string_view const& type_string) const; // (2)
 
 Looks up a type in the cache. Behaves the same as `find`, but throws `std::invalid_argument` if the type is not found.
 
-# remove_cppwinrt_foundation_types
+# remove_type
 
 ```C++
-void remove_cppwinrt_foundation_types();
+void remove_type(std::string_view const& ns, std::string_view const name);
 ```
 
-Removes the following types from the cache:
+Removes the specified type from the cache's `namespace_members.interfaces`, `namespace_members.classes`, `namespace_members.enums`, `namespace_members.structs`, and `namespace_members.delegates` vectors.
 
-* `Windows.Foundation.DateTime`
-* `Windows.Foundation.EventRegistrationToken`
-* `Windows.Foundation.HResult`
-* `Windows.Foundation.Point`
-* `Windows.Foundation.Rect`
-* `Windows.Foundation.Size`
-* `Windows.Foundation.TimeSpan`
-* `Windows.Foundation.Numerics.Matrix3x2`
-* `Windows.Foundation.Numerics.Matrix4x4`
-* `Windows.Foundation.Numerics.Plane`
-* `Windows.Foundation.Numerics.Quaternion`
-* `Windows.Foundation.Numerics.Vector2`
-* `Windows.Foundation.Numerics.Vector3`
-* `Windows.Foundation.Numerics.Vector4`
-
-Note that they are not removed from the `namespace_members.types` map, in order not to invalidate references to the removed types.
+Note that the type is not removed from the `namespace_members.types` map, in order not to invalidate references to the removed types.
