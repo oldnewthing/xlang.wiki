@@ -9,7 +9,8 @@ using value_type =
     std::variant<xmr::ElementType,                     // index 0
                  xmr::coded_index<xmr::TypeDefOrRef>,  // index 1
                  xmr::GenericTypeIndex,                // index 2
-                 xmr::GenericTypeInstSig>;             // index 3
+                 xmr::GenericTypeInstSig,              // index 3
+                 xmr::GenericMethodTypeIndex>;         // index 4
 ```
 
 The `TypeSig::value_type` represents the possible values of the `Type()`.
@@ -17,7 +18,8 @@ The `TypeSig::value_type` represents the possible values of the `Type()`.
 * `ElementType` is used if the type is a predefined type like `System.Int32` or `System.String`.
 * `coded_index<TypeDefOrRef>` is used if the type is a user-defined type.
 * `GenericTypeIndex` is used to refer to a generic type parameter of the enclosing type. For example, the `IMap<K, V>.Insert` method would use `GenericTypeIndex(0)` to refer to `K` and `GenericTypeIndex(1)` to refer to `V`.
-* `GenericTypeInstSig` is used if the type is an instantiation of a generic type.
+* `GenericTypeInstSig` is used if the type is an instantiation of a generic type in the type signature.
+* `GenericMethodTypeIndex` is used if the type is an instantiation of a generic type in the method signature.
 
 ## Type()
 
