@@ -19,6 +19,7 @@ using namespace_type = std::pair<std::string_view const, namespace_members> cons
 ```
 
 The `namespace_type` provides a name for the key-value pair for the map returned by the `namespaces()` method.
+
 ## Methods
 
 # databases
@@ -36,6 +37,8 @@ std::map<std::string_view, namespace_members> const& namespaces() const;
 ```
 
 Returns a map keyed by namespace name, whose values are the [[namespace_members]] objects that describe the contents of that namespace.
+
+The underlying data for the `std::string_view` is the enclosing database. Therefore, the keys in the map are valid for as long as the database remains alive.
 
 # find
 
