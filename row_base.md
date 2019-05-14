@@ -6,6 +6,8 @@ A `row_base<Row>` can be empty. All operations on an empty `row_base<Row>` are i
 
 Do not construct a `row_base<Row>` object directly. Use only `row_base<Row>` objects obtained from the database.
 
+A `row_base<Row>` object is valid only as long as its corresponding database is loaded.
+
 # Members
 
 ## operator bool
