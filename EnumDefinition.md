@@ -2,6 +2,8 @@ A `xlang::meta::reader::EnumDefinition` structure provides assistance in accessi
 
 Call the [[TypeDef::get\_enum\_definition|TypeDef#get_enum_definition]] method to obtain an `EnumDefinition`.
 
+An `EnumDefinition` is valid only as long as its corresponding `TypeDef` is valid.
+
 # Methods
 
 ## get\_enumerator
