@@ -72,7 +72,9 @@ std::pair<xlang::meta::reader::Field, xlang::meta::reader::Field>
 FieldList() const;
 ```
 
-Returns a range (pair of iterators) that represents the fields of this type. If this range is empty, then the type has no fields. This is column 4 in the database schema.
+Returns a range (pair of iterators) that represents the fields of this type. If this range is empty, then the type has no fields. You can use the [[Range collection adapters|Range helpers#Range collection adapters]] to perform operations such as iterating over the elements in the range.
+
+This is column 4 in the database schema.
 
 Complexity: O(1)
 
@@ -85,7 +87,9 @@ std::pair<xlang::meta::reader::MethodDef, xlang::meta::reader::MethodDef>
 MethodList() const;
 ```
 
-Returns a range (pair of iterators) that represents the methods of this type. If this range is empty, then the type has no methods. This is column 5 in the database schema.
+Returns a range (pair of iterators) that represents the methods of this type. If this range is empty, then the type has no methods. You can use the [[Range collection adapters|Range helpers#Range collection adapters]] to perform operations such as iterating over the elements in the range.
+
+This is column 5 in the database schema.
 
 Complexity: O(1)
 
@@ -98,7 +102,7 @@ std::pair<xlang::meta::reader::CustomAttribute, xlang::meta::reader::CustomAttri
 CustomAttribute() const;
 ```
 
-Returns a range (pair of iterators) that represents the custom attributes associated with this type. If this range is empty, then the type has no custom attributes.
+Returns a range (pair of iterators) that represents the custom attributes associated with this type. If this range is empty, then the type has no custom attributes. You can use the [[Range collection adapters|Range helpers#Range collection adapters]] to perform operations such as iterating over the elements in the range.
 
 See also the `get_attribute()` helper function.
 
@@ -113,7 +117,7 @@ std::pair<xlang::meta::reader::InterfaceImpl, xlang::meta::reader::InterfaceImpl
 InterfaceImpl() const;
 ```
 
-Returns a range (pair of iterators) that represents the interfaces implemented by this type. If this range is empty, then the type implements no interfaces. (Is that even legal?)
+Returns a range (pair of iterators) that represents the interfaces implemented by this type. If this range is empty, then the type implements no interfaces. (Is that even legal?) You can use the [[Range collection adapters|Range helpers#Range collection adapters]] to perform operations such as iterating over the elements in the range.
 
 Complexity: O(log n), where n is the size of the `InterfaceImpl` table.
 
@@ -126,7 +130,7 @@ std::pair<xlang::meta::reader::Property, xlang::meta::reader::Property>
 PropertyList() const;
 ```
 
-Returns a range (pair of iterators) that represents the properties implemented by this type. If this range is empty, then the type implements no properties.
+Returns a range (pair of iterators) that represents the properties implemented by this type. If this range is empty, then the type implements no properties. You can use the [[Range collection adapters|Range helpers#Range collection adapters]] to perform operations such as iterating over the elements in the range.
 
 Properties appear both in the `PropertyList` and in the `MethodList`.
 
@@ -141,7 +145,7 @@ std::pair<xlang::meta::reader::Event, xlang::meta::reader::Event>
 EventList() const;
 ```
 
-Returns a range (pair of iterators) that represents the events implemented by this type. If this range is empty, then the type implements no events.
+Returns a range (pair of iterators) that represents the events implemented by this type. If this range is empty, then the type implements no events. You can use the [[Range collection adapters|Range helpers#Range collection adapters]] to perform operations such as iterating over the elements in the range.
 
 Events appear both in the `EventList` and in the `MethodList`.
 
