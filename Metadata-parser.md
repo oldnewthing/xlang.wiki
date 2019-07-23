@@ -28,3 +28,7 @@ Attributes are used to express information not represented in the core ECMA-335 
 * Versioning information is recorded in a `VersionAttribute` or `ContractVersionAttribute`.
 * The static methods of a runtime class are recorded in `StaticAttribute`s.
 * The constructors of a runtime class are recorded in `ActivatableAttribute`s.
+
+## Usage notes
+
+You must `#include <windows.h>` before including `meta_reader.h`.
